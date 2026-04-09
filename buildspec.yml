@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing dependencies
+      - pip install -r requirements.txt || true
+
+  build:
+    commands:
+      - echo Build started
+
+  post_build:
+    commands:
+      - echo Preparing files for deployment
+      - mkdir output
+      - cp -r templates/* output/
+
+artifacts:
+  files:
+    - output/*
